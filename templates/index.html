@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AuRUM ERP - Precious Metals Financial Dashboard | Real-time Trading & Risk Management</title>
+<meta name="description" content="Professional precious metals ERP dashboard with real-time FX rates, transaction-weighted averages, vault inventory tracking, customer exposure management, and comprehensive risk analytics for gold trading businesses."/>
+<meta name="keywords" content="precious metals, gold trading, ERP, financial dashboard, risk management, FX rates, vault inventory, commodity trading, Dubai gold market, financial analytics"/>
+<meta name="author" content="AuRUM ERP Systems"/>
+<meta property="og:title" content="AuRUM ERP - Precious Metals Financial Dashboard"/>
+<meta property="og:description" content="Advanced ERP system for precious metals trading with real-time analytics and risk management."/>
+<meta property="og:type" content="website"/>
+<meta property="og:image" content="/images/aurum-erp-preview.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="robots" content="index, follow"/>
+<meta name="theme-color" content="#C9A84C"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏆</text></svg>"/>
+<style>
+/* ═══════════════════════════════════════════════
+   TOKENS & THEMES
+═══════════════════════════════════════════════ */
+:root {
+  --gold:        #C9A84C;
+  --gold-light:  #E8C97A;
+  --gold-dim:    #8A6E2F;
+  --green:       #2DD4A7;
+  --red:         #F05C5C;
+  --blue:        #4FA3E8;
+  --radius-sm:   6px;
+  --radius-md:   12px;
+  --radius-lg:   20px;
+  --font-display:'Syne', sans-serif;
+  --font-mono:   'JetBrains Mono', monospace;
+  --font-body:   'Inter', sans-serif;
+  --transition:  0.25s cubic-bezier(.4,0,.2,1);
+}
+
+[data-theme="dark"] {
+  --bg:          #0A0B0D;
+  --bg-panel:    #111318;
+  --bg-card:     #161A22;
+  --bg-hover:    #1E2330;
+  --border:      #252B38;
+  --border-gold: rgba(201,168,76,.25);
+  --text-primary:#F0EDE6;
+  --text-sec:    #8A91A3;
+  --text-muted:  #4A5165;
+  --shadow:      0 4px 24px rgba(0,0,0,.5);
+  --glow:        0 0 40px rgba(201,168,76,.08);
+}
+
+[data-theme="light"] {
+  --bg:          #F4F2EE;
+  --bg-panel:    #FFFFFF;
+  --bg-card:     #FAFAF8;
+  --bg-hover:    #F0EDE6;
+  --border:      #E2DDD4;
+  --border-gold: rgba(201,168,76,.35);
+  --text-primary:#1A1612;
+  --text-sec:    #6B6358;
+  --text-muted:  #A89E92;
+  --shadow:      0 4px 24px rgba(0,0,0,.08);
+  --glow:        0 0 40px rgba(201,168,76,.06);
+}
+
+/* ═══════════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background var(--transition), color var(--transition);
+}
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-panel); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold-dim); }
+
+/* ═══════════════════════════════════════════════
+   LAYOUT
+═══════════════════════════════════════════════ */
+.app-wrapper { display: flex; min-height: 100vh; }
+
+/* SIDEBAR */
+.sidebar {
+  width: 240px;
+  min-height: 100vh;
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  padding: 0 0 24px;
+  z-index: 100;
+  transition: background var(--transition), border-color var(--transition);
+}
+.sidebar-logo {
+  padding: 28px 24px 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.logo-mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-icon {
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #0A0B0D;
+  font-weight: 700;
+  box-shadow: 0 0 20px rgba(201,168,76,.3);
+}
+.logo-text { font-family: var(--font-display); font-size: 18px; font-weight: 800; letter-spacing: -.3px; color: var(--text-primary); }
+.logo-sub { font-size: 9.5px; font-family: var(--font-mono); color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-top: 2px; }
+
+.nav-section { padding: 0 12px; margin-bottom: 6px; }
+.nav-label { font-size: 9px; font-family: var(--font-mono); letter-spacing: 2px; color: var(--text-muted); text-transform: uppercase; padding: 0 12px 8px; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-sec);
+  transition: all var(--transition);
+  border: 1px solid transparent;
+  position: relative;
+}
+.nav-item:hover { background: var(--bg-hover); color: var(--text-primary); }
+.nav-item.active {
+  background: linear-gradient(135deg, rgba(201,168,76,.12), rgba(201,168,76,.04));
+  color: var(--gold-light);
+  border-color: var(--border-gold);
+}
+.nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 50%; transform: translateY(-50%);
+  width: 3px; height: 60%; background: var(--gold);
+  border-radius: 0 2px 2px 0;
+}
+.nav-item i { width: 16px; text-align: center; font-size: 13px; }
+.nav-badge {
+  margin-left: auto;
+  background: var(--red);
+  color: #fff;
+  font-size: 9px;
+  font-family: var(--font-mono);
+  padding: 1px 6px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 16px 24px 0;
+  border-top: 1px solid var(--border);
+}
+.status-dot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); animation: pulse 2s ease infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+
+/* MAIN */
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+/* TOPBAR */
+.topbar {
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  transition: background var(--transition);
+}
+.page-title { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--text-primary); }
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+.refresh-info { font-size: 11px; font-family: var(--font-mono); color: var(--text-muted); }
+.refresh-info span { color: var(--gold); }
+.btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-sec);
+  transition: all var(--transition);
+  font-family: var(--font-body);
+}
+.btn:hover { border-color: var(--gold-dim); color: var(--gold-light); background: var(--bg-hover); }
+.btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-dim)); color: #0A0B0D; border-color: transparent; font-weight: 600; }
+.btn-gold:hover { opacity: .9; color: #0A0B0D; }
+
+.theme-toggle {
+  width: 36px; height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-sec);
+  transition: all var(--transition);
+}
+.theme-toggle:hover { border-color: var(--gold-dim); color: var(--gold); }
+
+/* CONTENT */
+.content { padding: 28px 32px; flex: 1; }
+
+/* GRID */
+.grid { display: grid; gap: 20px; }
+.grid-5 { grid-template-columns: repeat(5, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-2 { grid-template-columns: 1fr 1fr; }
+
+/* ═══════════════════════════════════════════════
+   CARDS
+═══════════════════════════════════════════════ */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  transition: all var(--transition);
+  box-shadow: var(--shadow);
+}
+.card:hover { border-color: var(--border-gold); box-shadow: var(--glow); }
+
+/* KPI CARD */
+.kpi-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition);
+  cursor: default;
+}
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.kpi-card:hover::before { opacity: 1; }
+.kpi-card:hover { border-color: var(--border-gold); transform: translateY(-1px); box-shadow: var(--glow); }
+.kpi-card.hero {
+  background: linear-gradient(135deg, #1A1408 0%, var(--bg-card) 100%);
+  border-color: var(--border-gold);
+  grid-column: span 2;
+}
+[data-theme="light"] .kpi-card.hero { background: linear-gradient(135deg, #FDF8F0 0%, var(--bg-card) 100%); }
+
+.kpi-icon {
+  width: 36px; height: 36px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+.kpi-icon.gold { background: rgba(201,168,76,.12); color: var(--gold); }
+.kpi-icon.green { background: rgba(45,212,167,.1); color: var(--green); }
+.kpi-icon.blue { background: rgba(79,163,232,.1); color: var(--blue); }
+.kpi-icon.red { background: rgba(240,92,92,.1); color: var(--red); }
+
+.kpi-label { font-size: 10.5px; font-family: var(--font-mono); letter-spacing: 1px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px; }
+.kpi-value { font-family: var(--font-display); font-size: 22px; font-weight: 800; color: var(--text-primary); line-height: 1; margin-bottom: 4px; }
+.kpi-value.hero-val { font-size: 32px; background: linear-gradient(135deg, var(--gold-light), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.kpi-sub { font-size: 11px; color: var(--text-sec); display: flex; align-items: center; gap: 5px; margin-top: 6px; }
+.badge { font-size: 10px; font-family: var(--font-mono); padding: 2px 7px; border-radius: 20px; font-weight: 500; }
+.badge.up { background: rgba(45,212,167,.12); color: var(--green); }
+.badge.down { background: rgba(240,92,92,.12); color: var(--red); }
+.badge.warn { background: rgba(201,168,76,.12); color: var(--gold); }
+
+/* SECTION HEADER */
+.section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.section-title { font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 8px; }
+.section-title i { color: var(--gold); font-size: 13px; }
+.section-count { font-size: 10px; font-family: var(--font-mono); color: var(--text-muted); }
+
+/* TABLE */
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+thead th {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0 12px 10px;
+  text-align: left;
+  white-space: nowrap;
+}
+thead th:first-child { padding-left: 0; }
+thead th.num { text-align: right; }
+tbody tr {
+  border-top: 1px solid var(--border);
+  transition: background var(--transition);
+}
+tbody tr:hover { background: var(--bg-hover); }
+tbody td { padding: 10px 12px; color: var(--text-sec); vertical-align: middle; }
+tbody td:first-child { padding-left: 0; color: var(--text-primary); font-weight: 500; }
+tbody td.num { text-align: right; font-family: var(--font-mono); font-size: 12px; }
+tbody td.usd { color: var(--gold-light); font-family: var(--font-mono); font-weight: 500; }
+.num-pos { color: var(--green) !important; }
+.num-neg { color: var(--red) !important; }
+
+/* VAULT BAR */
+.vault-row { display: flex; flex-direction: column; gap: 12px; }
+.vault-item { padding: 14px; background: var(--bg-panel); border-radius: var(--radius-sm); border: 1px solid var(--border); transition: all var(--transition); }
+.vault-item:hover { border-color: var(--border-gold); }
+.vault-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+.vault-name { font-weight: 600; font-size: 13px; color: var(--text-primary); }
+.vault-loc { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); margin-top: 1px; }
+.vault-qty { font-family: var(--font-mono); font-size: 18px; font-weight: 500; color: var(--gold-light); text-align: right; }
+.vault-usd { font-size: 11px; color: var(--text-muted); }
+.progress-bar { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold-dim), var(--gold)); border-radius: 2px; transition: width 1s ease; }
+
+/* RISK INDICATOR */
+.risk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+.risk-safe { background: rgba(45,212,167,.1); color: var(--green); border: 1px solid rgba(45,212,167,.2); }
+.risk-warn { background: rgba(201,168,76,.1); color: var(--gold); border: 1px solid rgba(201,168,76,.2); }
+.risk-danger { background: rgba(240,92,92,.1); color: var(--red); border: 1px solid rgba(240,92,92,.2); }
+
+/* CURRENCY TAG */
+.currency-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--bg-hover);
+  color: var(--text-sec);
+  border: 1px solid var(--border);
+}
+
+/* GOLD PRICE TICKER */
+.ticker-bar {
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  overflow: hidden;
+}
+.ticker-item { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.ticker-symbol { font-family: var(--font-mono); font-size: 10px; font-weight: 500; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
+.ticker-price { font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--text-primary); }
+.ticker-change { font-family: var(--font-mono); font-size: 10px; }
+.ticker-divider { width: 1px; height: 16px; background: var(--border); }
+.ticker-label { font-size: 9px; color: var(--text-muted); font-family: var(--font-mono); letter-spacing: 1px; }
+
+/* LOADING SKELETON */
+.skeleton {
+  background: linear-gradient(90deg, var(--border) 25%, var(--bg-hover) 50%, var(--border) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+}
+@keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+/* SPINNER */
+.spinner {
+  width: 20px; height: 20px;
+  border: 2px solid var(--border);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ALERT BAR */
+.alert-banner {
+  background: rgba(240,92,92,.08);
+  border: 1px solid rgba(240,92,92,.25);
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  font-size: 12px;
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+/* TABS */
+.tabs { display: flex; gap: 4px; margin-bottom: 20px; background: var(--bg-card); border: 1px solid var(--border); padding: 4px; border-radius: var(--radius-md); width: fit-content; }
+.tab {
+  padding: 7px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all var(--transition);
+  border: none;
+  background: transparent;
+  font-family: var(--font-body);
+}
+.tab.active { background: var(--bg-panel); color: var(--text-primary); box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+.tab:hover:not(.active) { color: var(--text-sec); }
+
+/* TOOLTIP */
+[title] { cursor: help; }
+
+/* DIVIDER */
+.divider { height: 1px; background: var(--border); margin: 24px 0; }
+
+/* EXPOSURE GAUGE */
+.exposure-wrap { display: flex; flex-direction: column; gap: 10px; }
+.exposure-row { display: flex; align-items: center; gap: 10px; }
+.exp-name { font-size: 12px; color: var(--text-sec); flex: 0 0 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.exp-bar-wrap { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+.exp-bar { height: 100%; border-radius: 3px; transition: width 1.2s ease; }
+.exp-val { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); flex: 0 0 80px; text-align: right; }
+
+/* SECTION GAP */
+.section { margin-bottom: 24px; }
+
+/* RESPONSIVE */
+@media (max-width: 1280px) {
+  .grid-5 { grid-template-columns: repeat(3, 1fr); }
+  .kpi-card.hero { grid-column: span 1; }
+}
+@media (max-width: 1024px) {
+  .sidebar { display: none; }
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .content { padding: 16px; }
+  .grid-5 { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .topbar { padding: 0 16px; }
+}
+@media (max-width: 480px) {
+  .grid-5 { grid-template-columns: 1fr; }
+  .kpi-card.hero { grid-column: span 1; }
+}
+
+/* ENTRY ANIMATIONS */
+.fade-in { animation: fadeIn 0.4s ease both; }
+.fade-in-up { animation: fadeInUp 0.5s ease both; }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+@keyframes fadeInUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.10s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.20s; }
+.stagger-5 { animation-delay: 0.25s; }
+</style>
+</head>
+<body>
+
+<div class="app-wrapper">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">
+        <div class="logo-icon">Au</div>
+        <div>
+          <div class="logo-text">AuRUM</div>
+          <div class="logo-sub">ERP v2.4</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Overview</div>
+      <div class="nav-item active" onclick="setNav(this,'dashboard')">
+        <i class="fas fa-chart-treemap"></i> Dashboard
+      </div>
+      <div class="nav-item" onclick="setNav(this,'positions')">
+        <i class="fas fa-scale-balanced"></i> Positions
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Treasury</div>
+      <div class="nav-item" onclick="setNav(this,'cash')">
+        <i class="fas fa-building-columns"></i> Cash &amp; Bank
+      </div>
+      <div class="nav-item" onclick="setNav(this,'foreign')">
+        <i class="fas fa-earth-americas"></i> Foreign Accounts
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Commodities</div>
+      <div class="nav-item" onclick="setNav(this,'gold')">
+        <i class="fas fa-coins"></i> Gold Inventory
+      </div>
+      <div class="nav-item" onclick="setNav(this,'customers')" id="nav-customers">
+        <i class="fas fa-users"></i> Customer Exposure
+        <span class="nav-badge" id="risk-badge" style="display:none">!</span>
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Analytics</div>
+      <div class="nav-item" onclick="setNav(this,'fx')">
+        <i class="fas fa-arrow-right-arrow-left"></i> FX Rates
+      </div>
+      <div class="nav-item" onclick="setNav(this,'audit')">
+        <i class="fas fa-clock-rotate-left"></i> Audit Log
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="status-dot"><div class="dot"></div> Live · Auto-refresh 2h</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <!-- TICKER -->
+    <div class="ticker-bar" id="ticker-bar">
+      <div class="ticker-label">MARKET</div>
+      <div class="ticker-divider"></div>
+      <div class="ticker-item">
+        <span class="ticker-symbol">XAU/USD</span>
+        <span class="ticker-price" id="t-gold">$61,800.00</span>
+        <span class="ticker-change num-pos">▲ +0.42%</span>
+      </div>
+      <div class="ticker-divider"></div>
+      <div class="ticker-item">
+        <span class="ticker-symbol">EUR/USD</span>
+        <span class="ticker-price">1.0852</span>
+        <span class="ticker-change num-pos">▲ +0.11%</span>
+      </div>
+      <div class="ticker-divider"></div>
+      <div class="ticker-item">
+        <span class="ticker-symbol">AED/USD</span>
+        <span class="ticker-price">0.2723</span>
+        <span class="ticker-change" style="color:var(--text-muted)">● 0.00%</span>
+      </div>
+      <div class="ticker-divider"></div>
+      <div class="ticker-item">
+        <span class="ticker-symbol">GBP/USD</span>
+        <span class="ticker-price">1.2681</span>
+        <span class="ticker-change num-neg">▼ -0.08%</span>
+      </div>
+      <div class="ticker-divider"></div>
+      <div class="ticker-item">
+        <span class="ticker-symbol">CHF/USD</span>
+        <span class="ticker-price">1.1152</span>
+        <span class="ticker-change num-pos">▲ +0.05%</span>
+      </div>
+    </div>
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="page-title" id="page-title">Dashboard Overview</div>
+      <div class="topbar-right">
+        <div class="refresh-info" id="refresh-info">Next refresh at <span>–</span></div>
+        <button class="btn" onclick="loadDashboard()" id="refresh-btn">
+          <i class="fas fa-rotate"></i> Refresh
+        </button>
+        <div class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+          <i class="fas fa-moon" id="theme-icon"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <div class="content" id="content">
+      <div style="display:flex;align-items:center;justify-content:center;height:60vh;gap:12px;flex-direction:column;">
+        <div class="spinner"></div>
+        <div style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted);">Loading positions…</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── State ─────────────────────────────────────────────────────────────────
+let dashData = null;
+let currentTab = 'dashboard';
+let activeNav = 'dashboard';
+const REFRESH_MS = 2 * 60 * 60 * 1000; // 2 hours
+
+// ─── Theme ─────────────────────────────────────────────────────────────────
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.dataset.theme === 'dark';
+  html.dataset.theme = isDark ? 'light' : 'dark';
+  document.getElementById('theme-icon').className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+}
+
+// ─── Nav ───────────────────────────────────────────────────────────────────
+function setNav(el, section) {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+  activeNav = section;
+  const titles = {
+    dashboard: 'Dashboard Overview',
+    positions: 'Open Positions',
+    cash: 'Cash & Bank Balances',
+    foreign: 'Foreign Accounts',
+    gold: 'Gold Inventory',
+    customers: 'Customer Exposure',
+    fx: 'FX Rate Analysis',
+    audit: 'Audit Log',
+  };
+  document.getElementById('page-title').textContent = titles[section] || section;
+  renderSection(section);
+}
+
+function renderSection(section) {
+  if (!dashData && section !== 'fx' && section !== 'audit' && section !== 'positions') return;
+  const c = document.getElementById('content');
+  if (section === 'dashboard') renderDashboard();
+  else if (section === 'cash') renderCashPanel();
+  else if (section === 'foreign') renderForeignPanel();
+  else if (section === 'gold') renderGoldPanel();
+  else if (section === 'customers') renderCustomersPanel();
+  else if (section === 'fx') renderFxPanel();
+  else if (section === 'audit') renderAuditPanel();
+  else if (section === 'positions') renderPositionsPanel();
+  else {
+    c.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:40vh;flex-direction:column;gap:12px;color:var(--text-muted);">
+      <i class="fas fa-wrench" style="font-size:28px;color:var(--border);"></i>
+      <div style="font-family:var(--font-mono);font-size:12px;">Module coming soon</div></div>`;
+  }
+}
+
+// ─── Fetch ─────────────────────────────────────────────────────────────────
+async function loadDashboard() {
+  const btn = document.getElementById('refresh-btn');
+  btn.innerHTML = '<div class="spinner" style="width:14px;height:14px;border-width:2px;"></div> Loading';
+  btn.disabled = true;
+  try {
+    const res = await fetch('/api/dashboard');
+    dashData = await res.json();
+    updateRefreshInfo();
+    renderSection(activeNav);
+    updateRiskBadge();
+  } catch(e) {
+    document.getElementById('content').innerHTML = `<div class="alert-banner"><i class="fas fa-triangle-exclamation"></i> Failed to load data. Check server connection.</div>`;
+  } finally {
+    btn.innerHTML = '<i class="fas fa-rotate"></i> Refresh';
+    btn.disabled = false;
+  }
+}
+
+function updateRefreshInfo() {
+  if (!dashData) return;
+  document.querySelector('#refresh-info span').textContent = dashData.meta.next_refresh;
+}
+
+function updateRiskBadge() {
+  if (!dashData) return;
+  const badge = document.getElementById('risk-badge');
+  if (dashData.summary.at_risk_count > 0) {
+    badge.textContent = dashData.summary.at_risk_count;
+    badge.style.display = 'inline';
+  }
+}
+
+// ─── Formatters ────────────────────────────────────────────────────────────
+const fmtUSD = v => '$' + Number(v).toLocaleString('en-US', {minimumFractionDigits:0, maximumFractionDigits:0});
+const fmtUSD2 = v => '$' + Number(v).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+const fmtNum = (v, d=2) => Number(v).toLocaleString('en-US', {minimumFractionDigits:d, maximumFractionDigits:d});
+const fmtKg = v => fmtNum(v, 2) + ' kg';
+
+// ─── DASHBOARD ─────────────────────────────────────────────────────────────
+function renderDashboard() {
+  const d = dashData;
+  const s = d.summary;
+
+  const atRisk = d.customer_gold.filter(c => c.at_risk);
+
+  let alertHtml = '';
+  if (atRisk.length > 0) {
+    alertHtml = `<div class="alert-banner fade-in">
+      <i class="fas fa-circle-exclamation"></i>
+      <strong>${atRisk.length} customer position${atRisk.length>1?'s':''} approaching stop level:</strong>
+      ${atRisk.map(c=>c.customer).join(', ')}
+    </div>`;
+  }
+
+  const totalGoldKg = d.gold_inventory.reduce((a,v)=>a+v.qty_kg,0);
+  const maxGoldKg = totalGoldKg;
+
+  document.getElementById('content').innerHTML = `
+    ${alertHtml}
+
+    <!-- KPI ROW -->
+    <div class="grid grid-5 section" style="align-items:stretch;">
+      <div class="kpi-card hero fade-in-up stagger-1">
+        <div class="kpi-label">Total Assets Under Management</div>
+        <div class="kpi-value hero-val">${fmtUSD(s.total_assets_usd)}</div>
+        <div class="kpi-sub">Consolidated USD · Weighted Avg Rates <span class="badge warn">WA</span></div>
+      </div>
+      <div class="kpi-card fade-in-up stagger-2">
+        <div class="kpi-icon gold"><i class="fas fa-coins"></i></div>
+        <div class="kpi-label">Gold Inventory</div>
+        <div class="kpi-value">${fmtUSD(s.total_gold_usd)}</div>
+        <div class="kpi-sub">${fmtKg(s.total_gold_kg)} across all vaults</div>
+      </div>
+      <div class="kpi-card fade-in-up stagger-3">
+        <div class="kpi-icon green"><i class="fas fa-building-columns"></i></div>
+        <div class="kpi-label">Cash & Bank</div>
+        <div class="kpi-value">${fmtUSD(s.total_cash_usd)}</div>
+        <div class="kpi-sub">Multi-currency positions</div>
+      </div>
+      <div class="kpi-card fade-in-up stagger-4">
+        <div class="kpi-icon blue"><i class="fas fa-earth-americas"></i></div>
+        <div class="kpi-label">Foreign Accounts</div>
+        <div class="kpi-value">${fmtUSD(s.total_foreign_usd)}</div>
+        <div class="kpi-sub">4 counterparties</div>
+      </div>
+      <div class="kpi-card fade-in-up stagger-5">
+        <div class="kpi-icon ${s.at_risk_count>0?'red':'gold'}"><i class="fas fa-shield-halved"></i></div>
+        <div class="kpi-label">Customer Exposure</div>
+        <div class="kpi-value">${fmtUSD(s.total_exposure_usd)}</div>
+        <div class="kpi-sub">${s.at_risk_count>0?`<span class="badge down">${s.at_risk_count} at risk</span>`:'<span class="badge up">All within limits</span>'}</div>
+      </div>
+    </div>
+
+    <!-- ROW 2 -->
+    <div class="grid grid-2 section">
+      <!-- GOLD VAULTS -->
+      <div class="card fade-in-up stagger-2">
+        <div class="section-header">
+          <div class="section-title"><i class="fas fa-warehouse"></i> Gold Vaults</div>
+          <button class="btn" onclick="document.querySelectorAll('.nav-item')[4].click()">View All</button>
+        </div>
+        <div class="vault-row">
+          ${d.gold_inventory.map(v => `
+            <div class="vault-item">
+              <div class="vault-top">
+                <div>
+                  <div class="vault-name">${v.location}</div>
+                  <div class="vault-loc">Avg: ${fmtUSD2(v.avg_price_usd_kg)}/kg · Updated ${v.last_updated}</div>
+                </div>
+                <div>
+                  <div class="vault-qty">${fmtNum(v.qty_kg,2)}<span style="font-size:12px;color:var(--text-muted)"> kg</span></div>
+                  <div class="vault-usd" style="text-align:right">${fmtUSD(v.usd_value)}</div>
+                </div>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width:${(v.qty_kg/maxGoldKg*100).toFixed(1)}%"></div></div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <!-- CUSTOMER EXPOSURE MINI -->
+      <div class="card fade-in-up stagger-3">
+        <div class="section-header">
+          <div class="section-title"><i class="fas fa-users"></i> Customer Exposure</div>
+          <button class="btn" onclick="document.querySelectorAll('.nav-item')[5].click()">View All</button>
+        </div>
+        <div class="exposure-wrap">
+          ${(()=>{
+            const max = Math.max(...d.customer_gold.map(c=>c.exposure_usd));
+            return d.customer_gold.map(c=>`
+              <div class="exposure-row">
+                <div class="exp-name" title="${c.customer}">${c.customer}</div>
+                <div class="exp-bar-wrap">
+                  <div class="exp-bar" style="width:${(c.exposure_usd/max*100).toFixed(1)}%;background:${c.at_risk?'var(--red)':c.pnl_pct>2?'var(--green)':'var(--gold)'}"></div>
+                </div>
+                <div class="exp-val">${fmtUSD(c.exposure_usd)}</div>
+              </div>
+            `).join('');
+          })()}
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 3 -->
+    <div class="grid grid-2 section">
+      <!-- CASH POSITIONS MINI -->
+      <div class="card fade-in-up stagger-2">
+        <div class="section-header">
+          <div class="section-title"><i class="fas fa-building-columns"></i> Cash & Bank Summary</div>
+          <button class="btn" onclick="document.querySelectorAll('.nav-item')[2].click()">Details</button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr>
+              <th>Account</th>
+              <th>CCY</th>
+              <th class="num">Balance</th>
+              <th class="num">W.Avg Rate</th>
+              <th class="num">USD Value</th>
+            </tr></thead>
+            <tbody>
+              ${d.cash_positions.slice(0,6).map(p=>`<tr>
+                <td style="max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${p.account}</td>
+                <td><span class="currency-tag">${p.currency}</span></td>
+                <td class="num">${fmtNum(Math.abs(p.balance),0)}</td>
+                <td class="num" style="color:var(--text-muted)">${fmtNum(p.weighted_avg_rate,5)}</td>
+                <td class="num usd">${fmtUSD(Math.abs(p.usd_value))}</td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- FOREIGN ACCOUNTS MINI -->
+      <div class="card fade-in-up stagger-3">
+        <div class="section-header">
+          <div class="section-title"><i class="fas fa-earth-americas"></i> Foreign Accounts</div>
+          <button class="btn" onclick="document.querySelectorAll('.nav-item')[3].click()">Details</button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr>
+              <th>Counterparty</th>
+              <th>Type</th>
+              <th>CCY</th>
+              <th class="num">USD Value</th>
+            </tr></thead>
+            <tbody>
+              ${d.foreign_accounts.map(a=>`<tr>
+                <td>${a.counterparty}</td>
+                <td style="font-size:11px;color:var(--text-muted)">${a.type}</td>
+                <td><span class="currency-tag">${a.currency}</span></td>
+                <td class="num usd">${fmtUSD(a.usd_value)}</td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;font-family:var(--font-mono);font-size:10px;color:var(--text-muted);padding-top:8px;">
+      Data as of ${d.meta.refreshed_at} · All values in USD · Weighted average FX rates applied
+    </div>
+  `;
+}
+
+// ─── CASH PANEL ─────────────────────────────────────────────────────────────
+function renderCashPanel() {
+  const pos = dashData.cash_positions;
+  const total = pos.reduce((a,p)=>a+Math.abs(p.usd_value),0);
+
+  document.getElementById('content').innerHTML = `
+    <div class="card fade-in-up">
+      <div class="section-header">
+        <div class="section-title"><i class="fas fa-building-columns"></i> Cash & Bank Balances
+          <span class="section-count">${pos.length} accounts</span>
+        </div>
+        <div style="font-family:var(--font-mono);font-size:12px;color:var(--gold-light)">Total: ${fmtUSD(total)}</div>
+      </div>
+      <div style="background:rgba(201,168,76,.05);border:1px solid var(--border-gold);border-radius:var(--radius-sm);padding:10px 14px;margin-bottom:16px;font-size:11px;color:var(--gold);display:flex;align-items:center;gap:8px;">
+        <i class="fas fa-circle-info"></i>
+        USD conversion uses <strong>transaction-weighted average FX rates</strong>, not real-time system rates.
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr>
+            <th>Account</th>
+            <th>Currency</th>
+            <th class="num">Balance</th>
+            <th class="num">W.Avg Rate</th>
+            <th class="num">USD Value</th>
+            <th>Direction</th>
+          </tr></thead>
+          <tbody>
+            ${pos.map(p=>`<tr>
+              <td>${p.account}</td>
+              <td><span class="currency-tag">${p.currency}</span></td>
+              <td class="num ${p.balance>=0?'num-pos':'num-neg'}">${fmtNum(p.balance,2)}</td>
+              <td class="num" style="color:var(--text-muted)">${fmtNum(p.weighted_avg_rate,6)}</td>
+              <td class="num usd">${fmtUSD(Math.abs(p.usd_value))}</td>
+              <td><span class="risk-chip ${p.balance>=0?'risk-safe':'risk-danger'}">${p.balance>=0?'↑ Inflow':'↓ Outflow'}</span></td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+// ─── FOREIGN PANEL ──────────────────────────────────────────────────────────
+function renderForeignPanel() {
+  const fa = dashData.foreign_accounts;
+  const total = fa.reduce((a,x)=>a+x.usd_value,0);
+
+  document.getElementById('content').innerHTML = `
+    <div class="card fade-in-up">
+      <div class="section-header">
+        <div class="section-title"><i class="fas fa-earth-americas"></i> Foreign Counterparty Accounts
+          <span class="section-count">${fa.length} entities</span>
+        </div>
+        <div style="font-family:var(--font-mono);font-size:12px;color:var(--gold-light)">Total: ${fmtUSD(total)}</div>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr>
+            <th>Counterparty</th>
+            <th>Type</th>
+            <th>Currency</th>
+            <th class="num">Balance</th>
+            <th class="num">W.Avg Rate</th>
+            <th class="num">USD Value</th>
+          </tr></thead>
+          <tbody>
+            ${fa.map(a=>`<tr>
+              <td>${a.counterparty}</td>
+              <td><span class="risk-chip risk-warn">${a.type}</span></td>
+              <td><span class="currency-tag">${a.currency}</span></td>
+              <td class="num">${fmtNum(a.balance,0)}</td>
+              <td class="num" style="color:var(--text-muted)">${fmtNum(a.weighted_avg_rate,5)}</td>
+              <td class="num usd">${fmtUSD(a.usd_value)}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+// ─── GOLD PANEL ─────────────────────────────────────────────────────────────
+function renderGoldPanel() {
+  const inv = dashData.gold_inventory;
+  const totalKg = inv.reduce((a,v)=>a+v.qty_kg,0);
+  const totalUSD = inv.reduce((a,v)=>a+v.usd_value,0);
+  const blendedAvg = totalUSD / totalKg;
+
+  document.getElementById('content').innerHTML = `
+    <div class="grid grid-3 section">
+      ${inv.map(v=>`
+        <div class="kpi-card fade-in-up">
+          <div class="kpi-icon gold"><i class="fas fa-warehouse"></i></div>
+          <div class="kpi-label">${v.location}</div>
+          <div class="kpi-value">${fmtNum(v.qty_kg,2)} kg</div>
+          <div class="kpi-sub">${fmtUSD(v.usd_value)}</div>
+          <div style="margin-top:10px;font-size:11px;color:var(--text-muted)">Avg: ${fmtUSD2(v.avg_price_usd_kg)}/kg · ${v.last_updated}</div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="card fade-in-up stagger-2">
+      <div class="section-header">
+        <div class="section-title"><i class="fas fa-coins"></i> Vault Inventory Detail</div>
+        <div style="font-family:var(--font-mono);font-size:12px;">
+          <span style="color:var(--text-muted)">Total:</span> <span style="color:var(--gold-light)">${fmtNum(totalKg,2)} kg / ${fmtUSD(totalUSD)}</span>
+          &nbsp;·&nbsp; <span style="color:var(--text-muted)">Blended avg:</span> <span style="color:var(--gold-light)">${fmtUSD2(blendedAvg)}/kg</span>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr>
+            <th>Location</th>
+            <th class="num">Qty (kg)</th>
+            <th class="num">Avg Price/kg</th>
+            <th class="num">USD Value</th>
+            <th class="num">% of Total</th>
+            <th>Last Updated</th>
+          </tr></thead>
+          <tbody>
+            ${inv.map(v=>`<tr>
+              <td>${v.location}</td>
+              <td class="num">${fmtNum(v.qty_kg,2)}</td>
+              <td class="num">${fmtUSD2(v.avg_price_usd_kg)}</td>
+              <td class="num usd">${fmtUSD(v.usd_value)}</td>
+              <td class="num" style="color:var(--gold);">${fmtNum(v.qty_kg/totalKg*100,1)}%</td>
+              <td style="color:var(--text-muted);font-size:11px;font-family:var(--font-mono)">${v.last_updated}</td>
+            </tr>`).join('')}
+            <tr style="border-top:2px solid var(--border-gold)">
+              <td><strong>TOTAL</strong></td>
+              <td class="num"><strong>${fmtNum(totalKg,2)}</strong></td>
+              <td class="num" style="color:var(--text-muted)">Blended: ${fmtUSD2(blendedAvg)}</td>
+              <td class="num usd"><strong>${fmtUSD(totalUSD)}</strong></td>
+              <td class="num" style="color:var(--gold)">100%</td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+// ─── CUSTOMERS PANEL ────────────────────────────────────────────────────────
+function renderCustomersPanel() {
+  const cust = dashData.customer_gold;
+  const totalExp = cust.reduce((a,c)=>a+c.exposure_usd,0);
+  const atRisk = cust.filter(c=>c.at_risk);
+
+  document.getElementById('content').innerHTML = `
+    ${atRisk.length>0?`<div class="alert-banner fade-in">
+      <i class="fas fa-circle-exclamation"></i>
+      <strong>${atRisk.length} customer${atRisk.length>1?'s':''} below stop level (20% threshold):</strong>
+      ${atRisk.map(c=>c.customer).join(', ')}
+    </div>`:''}
+
+    <div class="grid grid-5 section">
+      <div class="kpi-card hero fade-in-up">
+        <div class="kpi-label">Total Customer Exposure</div>
+        <div class="kpi-value hero-val">${fmtUSD(totalExp)}</div>
+        <div class="kpi-sub">${cust.length} active positions · Stop at 20%</div>
+      </div>
+      <div class="kpi-card fade-in-up stagger-2">
+        <div class="kpi-icon gold"><i class="fas fa-scale-balanced"></i></div>
+        <div class="kpi-label">Total Position Value</div>
+        <div class="kpi-value">${fmtUSD(cust.reduce((a,c)=>a+c.usd_value,0))}</div>
+        <div class="kpi-sub">Current market value</div>
+      </div>
+      <div class="kpi-card fade-in-up stagger-3">
+        <div class="kpi-icon green"><i class="fas fa-chart-line"></i></div>
+        <div class="kpi-label">Unrealised P&L</div>
+        <div class="kpi-value ${cust.reduce((a,c)=>a+c.pnl,0)>=0?'':'num-neg'}">${fmtUSD(cust.reduce((a,c)=>a+c.pnl,0))}</div>
+        <div class="kpi-sub">Across all customers</div>
+      </div>
+      <div class="kpi-card fade-in-up stagger-4">
+        <div class="kpi-icon ${atRisk.length>0?'red':'green'}"><i class="fas fa-shield-halved"></i></div>
+        <div class="kpi-label">At-Risk Accounts</div>
+        <div class="kpi-value" style="color:${atRisk.length>0?'var(--red)':'var(--green)'}">${atRisk.length}</div>
+        <div class="kpi-sub">${atRisk.length>0?'Approaching stop level':'All within limits'}</div>
+      </div>
+      <div class="kpi-card fade-in-up stagger-5">
+        <div class="kpi-icon blue"><i class="fas fa-weight-scale"></i></div>
+        <div class="kpi-label">Total Open Qty</div>
+        <div class="kpi-value">${fmtNum(cust.reduce((a,c)=>a+c.qty_kg,0),1)}<span style="font-size:14px;color:var(--text-muted)"> kg</span></div>
+        <div class="kpi-sub">Customer-held gold</div>
+      </div>
+    </div>
+
+    <div class="card fade-in-up stagger-2">
+      <div class="section-header">
+        <div class="section-title"><i class="fas fa-users"></i> Per-Customer Position Detail</div>
+        <div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">Stop level = Avg price × 0.80</div>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr>
+            <th>Customer</th>
+            <th class="num">Qty (kg)</th>
+            <th class="num">Avg Price</th>
+            <th class="num">Current</th>
+            <th class="num">Cost Basis</th>
+            <th class="num">Market Value</th>
+            <th class="num">P&L</th>
+            <th class="num">P&L %</th>
+            <th class="num">Stop Level</th>
+            <th>Risk</th>
+          </tr></thead>
+          <tbody>
+            ${cust.map(c=>`<tr>
+              <td>${c.customer}</td>
+              <td class="num">${fmtNum(c.qty_kg,2)}</td>
+              <td class="num">${fmtUSD2(c.avg_price)}</td>
+              <td class="num">${fmtUSD2(c.current_price)}</td>
+              <td class="num">${fmtUSD(c.cost_basis)}</td>
+              <td class="num usd">${fmtUSD(c.usd_value)}</td>
+              <td class="num ${c.pnl>=0?'num-pos':'num-neg'}">${fmtUSD(c.pnl)}</td>
+              <td class="num ${c.pnl_pct>=0?'num-pos':'num-neg'}">${fmtNum(c.pnl_pct,2)}%</td>
+              <td class="num" style="color:var(--red)">${fmtUSD2(c.stop_level)}</td>
+              <td>
+                <span class="risk-chip ${c.at_risk?'risk-danger':Math.abs(c.pnl_pct)<5?'risk-warn':'risk-safe'}">
+                  ${c.at_risk?'⚠ AT RISK':Math.abs(c.pnl_pct)<5?'● MONITOR':'✓ OK'}
+                </span>
+              </td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+// ─── FX ANALYSIS PANEL ────────────────────────────────────────────────────────
+async function renderFxPanel() {
+  try {
+    const response = await fetch('/api/fx-analysis');
+    const data = await response.json();
+    const fxData = data.fx_analysis || [];
+    
+    document.getElementById('content').innerHTML = `
+      <div class="card fade-in-up">
+        <div class="section-header">
+          <div class="section-title"><i class="fas fa-arrow-right-arrow-left"></i> FX Rate Analysis
+            <span class="section-count">${fxData.length} currencies</span>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">Transaction-weighted averages</div>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr>
+              <th>Currency</th>
+              <th class="num">Transactions</th>
+              <th class="num">Avg Rate</th>
+              <th class="num">Min Rate</th>
+              <th class="num">Max Rate</th>
+              <th class="num">Volatility</th>
+              <th class="num">Volume</th>
+              <th>Period</th>
+            </tr></thead>
+            <tbody>
+              ${fxData.map(fx=>`<tr>
+                <td><span class="currency-tag">${fx.currency}</span> ${fx.symbol}</td>
+                <td class="num">${fmtNum(fx.transaction_count,0)}</td>
+                <td class="num">${fmtNum(fx.avg_rate,6)}</td>
+                <td class="num" style="color:var(--text-muted)">${fmtNum(fx.min_rate,6)}</td>
+                <td class="num" style="color:var(--text-muted)">${fmtNum(fx.max_rate,6)}</td>
+                <td class="num ${fx.volatility_pct>2?'num-neg':fx.volatility_pct>1?'risk-warn':'num-pos'}">${fmtNum(fx.volatility_pct,2)}%</td>
+                <td class="num usd">${fmtUSD(fx.total_volume)}</td>
+                <td style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">
+                  ${fx.first_transaction} → ${fx.last_transaction}
+                </td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  } catch (error) {
+    document.getElementById('content').innerHTML = `
+      <div class="alert-banner">
+        <i class="fas fa-triangle-exclamation"></i>
+        Failed to load FX analysis data. Please try refreshing.
+      </div>
+    `;
+  }
+}
+
+// ─── AUDIT LOG PANEL ──────────────────────────────────────────────────────────
+async function renderAuditPanel() {
+  try {
+    const response = await fetch('/api/audit-log?limit=50');
+    const data = await response.json();
+    const auditData = data.audit_log || [];
+    
+    document.getElementById('content').innerHTML = `
+      <div class="card fade-in-up">
+        <div class="section-header">
+          <div class="section-title"><i class="fas fa-clock-rotate-left"></i> Audit Log
+            <span class="section-count">${auditData.length} recent entries</span>
+          </div>
+          <button class="btn" onclick="renderAuditPanel()">
+            <i class="fas fa-rotate"></i> Refresh
+          </button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr>
+              <th>Timestamp</th>
+              <th>Table</th>
+              <th>Action</th>
+              <th>Record ID</th>
+              <th>User</th>
+              <th>Details</th>
+            </tr></thead>
+            <tbody>
+              ${auditData.map(log=>`<tr>
+                <td style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">${log.timestamp}</td>
+                <td><span class="currency-tag">${log.table_name}</span></td>
+                <td>
+                  <span class="risk-chip ${log.action==='DELETE'?'risk-danger':log.action==='UPDATE'?'risk-warn':'risk-safe'}">
+                    ${log.action}
+                  </span>
+                </td>
+                <td class="num">${log.record_id}</td>
+                <td style="font-family:var(--font-mono);font-size:11px">${log.user_id || 'System'}</td>
+                <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:var(--text-sec)">
+                  ${log.new_values ? JSON.stringify(log.new_values).substring(0, 50) + '...' : 'No details'}
+                </td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  } catch (error) {
+    document.getElementById('content').innerHTML = `
+      <div class="alert-banner">
+        <i class="fas fa-triangle-exclamation"></i>
+        Failed to load audit log. Please try refreshing.
+      </div>
+    `;
+  }
+}
+
+// ─── POSITIONS PANEL ────────────────────────────────────────────────────────────
+async function renderPositionsPanel() {
+  try {
+    const [cashResponse, goldResponse, customerResponse] = await Promise.all([
+      fetch('/api/cash-positions'),
+      fetch('/api/gold-inventory'),
+      fetch('/api/customer-positions')
+    ]);
+    
+    const cashData = await cashResponse.json();
+    const goldData = await goldResponse.json();
+    const customerData = await customerResponse.json();
+    
+    const totalPositions = cashData.positions.length + goldData.inventory.length + customerData.positions.length;
+    
+    document.getElementById('content').innerHTML = `
+      <div class="grid grid-3 section">
+        <div class="kpi-card fade-in-up">
+          <div class="kpi-icon gold"><i class="fas fa-building-columns"></i></div>
+          <div class="kpi-label">Cash Positions</div>
+          <div class="kpi-value">${cashData.positions.length}</div>
+          <div class="kpi-sub">${fmtUSD(cashData.total_usd)} total value</div>
+        </div>
+        <div class="kpi-card fade-in-up stagger-2">
+          <div class="kpi-icon green"><i class="fas fa-warehouse"></i></div>
+          <div class="kpi-label">Vault Positions</div>
+          <div class="kpi-value">${goldData.inventory.length}</div>
+          <div class="kpi-sub">${fmtNum(goldData.total_kg,1)} kg total</div>
+        </div>
+        <div class="kpi-card fade-in-up stagger-3">
+          <div class="kpi-icon blue"><i class="fas fa-users"></i></div>
+          <div class="kpi-label">Customer Positions</div>
+          <div class="kpi-value">${customerData.positions.length}</div>
+          <div class="kpi-sub">${customerData.at_risk_count} at risk</div>
+        </div>
+      </div>
+      
+      <div class="card fade-in-up stagger-2">
+        <div class="section-header">
+          <div class="section-title"><i class="fas fa-scale-balanced"></i> All Open Positions Summary</div>
+          <div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">Total: ${totalPositions} active positions</div>
+        </div>
+        <div style="padding:20px;text-align:center;color:var(--text-muted);">
+          <i class="fas fa-chart-pie" style="font-size:48px;margin-bottom:16px;opacity:0.3;"></i>
+          <p>Position breakdown and detailed analytics</p>
+          <p style="font-size:12px;margin-top:8px;">Select a specific category from the navigation for detailed views</p>
+        </div>
+      </div>
+    `;
+  } catch (error) {
+    document.getElementById('content').innerHTML = `
+      <div class="alert-banner">
+        <i class="fas fa-triangle-exclamation"></i>
+        Failed to load positions data. Please try refreshing.
+      </div>
+    `;
+  }
+}
+
+// ─── Init ───────────────────────────────────────────────────────────────────
+loadDashboard();
+setInterval(loadDashboard, REFRESH_MS);
+</script>
+</body>
+</html>
